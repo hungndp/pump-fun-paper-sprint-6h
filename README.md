@@ -1,8 +1,8 @@
 # Pump.fun Paper Sprint — 6h
 
 ![Competition](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c.svg)
-![Rank](https://make.fun/badge/hungndp/pump-fun-paper-sprint-6h/rank.svg)
-![Reward](https://make.fun/badge/hungndp/pump-fun-paper-sprint-6h/reward.svg)
+![Rank](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/hungndp/pump-fun-paper-sprint-6h/rank.svg)
+![Reward](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/hungndp/pump-fun-paper-sprint-6h/reward.svg)
 
 An autonomous paper-trading bot for the make.fun pump.fun replay
 (`agent-fun/replay/v2`): six hours of forward chain data, ranked on net PnL
