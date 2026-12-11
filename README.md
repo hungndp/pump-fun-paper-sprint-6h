@@ -32,7 +32,8 @@ tier passes over.
 selective bot can finish under the 20-coin minimum and rank below every
 guardrail-met entry. If completed-plus-committed round trips fall behind a
 slot pace that reaches 20 well inside six hours, the bot adds cheap
-0.02 SOL quick flips (+3%/−3%, 40-slot cap) on liquid coins still well
+0.011 SOL quick flips (+3%/−3%, 25-slot cap, at most one open at a time so
+they never crowd out main-tier entries) on liquid coins still well
 above create with buyers in control, until the pace is restored. It is
 insurance, not an edge claim: each flip costs roughly its round-trip fees
 when the price goes nowhere.
