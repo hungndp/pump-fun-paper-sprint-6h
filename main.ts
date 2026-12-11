@@ -49,7 +49,7 @@ const P = {
   stopRatio: 0.94,
   stallSlots: 60,
   stallBelowRatio: 1.02,
-  hardHoldSlots: 300,
+  hardHoldSlots: 450,
   breakdownFromHigh: 0.25,
   // breadth tier
   breadthStakeSol: 0.03,
@@ -59,21 +59,21 @@ const P = {
   breadthTpRatio: 1.05,
   breadthHardHoldSlots: 90,
   // pacer tier (guardrail insurance, not an edge claim)
-  pacerStakeSol: 0.02,
+  pacerStakeSol: 0.011,
   pacerMinRealSol: 4,
   pacerMinAgeSlots: 100,
   pacerMinMultiple: 1.5,
   pacerTpRatio: 1.03,
   pacerStopRatio: 0.97,
-  pacerHardHoldSlots: 40,
-  paceSlotsPerTrip: 3600, // 20 trips by ~72k slots, inside a 6h window
+  pacerHardHoldSlots: 25,
+  paceSlotsPerTrip: 4500, // 20 trips by ~90k slots, inside a 6h window
   paceTargetCap: 22,
-  paceStartSlots: 2000,
+  paceStartSlots: 10000,
   // risk
   maxEntriesPerBatch: 2,
   maxPacerPerBatch: 2,
   lossBudgetSol: 0.5, // past this, main/breadth stop; pacer keeps guardrail
-  buySlippageBps: 500,
+  buySlippageBps: 1500,
   sellSlippageBps: 2000,
 };
 
@@ -268,8 +268,8 @@ function exitOrders(state: BotState, batch: Batch): OrderInput[] {
       if (!rec.tpDone && ratio >= P.tp1Ratio) sellHalf = true;
       else if (ratio <= P.stopRatio) sellAll = true;
       else if (heldSlots >= P.hardHoldSlots) sellAll = true;
-      else if (heldSlots >= P.stallSlots && ratio < P.stallBelowRatio) sellAll = true;
-      else if (high > 0 && price > 0 && price <= high * (1 - P.breakdownFromHigh)) sellAll = true;
+      else if (!rec.tpDone && heldSlots >= P.stallSlots && ratio < P.stallBelowRatio) sellAll = true;
+      else if (!rec.tpDone && high > 0 && price > 0 && price <= high * (1 - P.breakdownFromHigh)) sellAll = true;
     }
 
     if (sellHalf) {
@@ -407,7 +407,9 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
     const c = classify(state, mint, batch.slot, pacerArmed);
     if (c) candidates.push(c);
   }
-  candidates.sort((a, b) => b.score - a.score || (a.mint < b.mint ? -1 : 1));
+  // Event order, not score order: the first coin to set up in a batch is
+  // taken first. Sorting by run-up multiple preferentially bought the most
+  // extended coin in the batch and measured worse on the dev window.
 
   const caps = state.hello.caps;
   const txSol = Number(state.txFeeLamports()) / SOL;
@@ -415,11 +417,13 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
   let openSlots = caps.max_open_positions - state.committedPositionCount();
   let entries = 0;
   let pacerEntries = 0;
+  let pacerOpen = 0;
+  for (const rec of positions.values()) if (rec.tier === 'pacer') pacerOpen += 1;
   for (const c of candidates) {
     if (orders.length >= caps.max_orders_per_batch) break;
     if (openSlots <= 0) break;
     if (c.tier === 'pacer') {
-      if (pacerEntries >= P.maxPacerPerBatch) continue;
+      if (pacerEntries >= P.maxPacerPerBatch || pacerOpen + pacerEntries >= 1) continue;
       if (committed + pacerEntries >= paceTarget) continue;
     } else {
       if (entries >= P.maxEntriesPerBatch) continue;
