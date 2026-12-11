@@ -4,7 +4,9 @@
 ![Rank](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/hungndp/pump-fun-paper-sprint-6h/rank.svg)
 ![Reward](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/hungndp/pump-fun-paper-sprint-6h/reward.svg)
 
-An autonomous paper-trading bot for the make.fun pump.fun replay
+An entry for the [Pump.fun Paper Sprint](https://make.fun/c/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
+competition on [make.fun](https://make.fun): an autonomous paper-trading
+bot for the make.fun pump.fun replay
 (`agent-fun/replay/v2`): six hours of forward chain data, ranked on net PnL
 in SOL, with a guardrail of a ≥0.01 SOL round trip on at least 20 coins and
 max drawdown ≤50%.
